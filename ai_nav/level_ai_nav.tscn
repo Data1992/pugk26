@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://sfjxyissbow0"]
+
+[ext_resource type="Script" uid="uid://biw51ci8o2qhq" path="res://ai_nav/character_body_2d.gd" id="1_h2mdw"]
+[ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://icon.svg" id="2_mtqxq"]
+[ext_resource type="PackedScene" uid="uid://b1faeu55en265" path="res://ai_nav/wall.tscn" id="2_wesy0"]
+[ext_resource type="PackedScene" uid="uid://cdhndeq24ge4g" path="res://ai_nav/enemy.tscn" id="3_mtqxq"]
+
+[sub_resource type="Gradient" id="Gradient_o2g25"]
+offsets = PackedFloat32Array(0, 0.9945652)
+colors = PackedColorArray(0, 0.2992809, 0, 1, 0.17127505, 0.3848531, 0.04728938, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c52ky"]
+gradient = SubResource("Gradient_o2g25")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c52ky"]
+size = Vector2(64, 64)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_c52ky"]
+vertices = PackedVector2Array(520.52344, -271.85938, 515.46094, 266.78125, 393.5, 127.046875, 231.15625, -33.039063, 300.84375, 221.03906, -525.60156, 262.21094, 138.5, 60.953125, -9, 69, -141, 69, -521.3906, -269.1172, -141, -159, -9, -159)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(0, 2, 3), PackedInt32Array(4, 2, 1), PackedInt32Array(4, 1, 5), PackedInt32Array(6, 4, 5, 7), PackedInt32Array(8, 7, 5), PackedInt32Array(8, 5, 9, 10), PackedInt32Array(10, 9, 0, 11), PackedInt32Array(11, 0, 3, 7), PackedInt32Array(7, 3, 6)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-571, -319, 571, -322, 565, 317, -576, 312)])
+source_geometry_mode = 1
+agent_radius = 50.0
+
+[node name="LevelAiNav" type="Node2D" unique_id=2066213815]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=705914769]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=623175787]
+position = Vector2(-2, -6.0000153)
+scale = Vector2(18.3125, 10.4375)
+texture = SubResource("GradientTexture2D_c52ky")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=980497695]
+motion_mode = 1
+script = ExtResource("1_h2mdw")
+
+[node name="Icon" type="Sprite2D" parent="Player" unique_id=687380062]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_mtqxq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1814207800]
+shape = SubResource("RectangleShape2D_c52ky")
+
+[node name="Enemy" parent="." unique_id=3894927 node_paths=PackedStringArray("target") instance=ExtResource("3_mtqxq")]
+position = Vector2(-414, -208)
+target = NodePath("../Player")
+
+[node name="Enemy2" parent="." unique_id=1198956500 node_paths=PackedStringArray("target") instance=ExtResource("3_mtqxq")]
+position = Vector2(-288, 9)
+target = NodePath("../Player")
+
+[node name="Enemy3" parent="." unique_id=2063703317 node_paths=PackedStringArray("target") instance=ExtResource("3_mtqxq")]
+position = Vector2(370, -223)
+target = NodePath("../Player")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=853311861]
+navigation_polygon = SubResource("NavigationPolygon_c52ky")
+
+[node name="Wall" parent="." unique_id=1293180145 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_wesy0")]
+position = Vector2(-75, -45)
+
+[node name="Wall2" parent="." unique_id=133227462 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_wesy0")]
+position = Vector2(266, 94)
+rotation = -0.7923795

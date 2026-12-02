@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cdhndeq24ge4g"]
+
+[ext_resource type="Script" uid="uid://dd3ecmbqrdxa3" path="res://ai_nav/enemy.gd" id="1_eplao"]
+[ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://icon.svg" id="1_f5lbk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c52ky"]
+size = Vector2(64, 64)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=3894927]
+motion_mode = 1
+script = ExtResource("1_eplao")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2095891907]
+modulate = Color(2.4456837, 0, 0.5996293, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_f5lbk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=216337463]
+shape = SubResource("RectangleShape2D_c52ky")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=169506659]
+debug_enabled = true

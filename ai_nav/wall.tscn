@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b1faeu55en265"]
+
+[sub_resource type="Gradient" id="Gradient_0hp31"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qkpic"]
+gradient = SubResource("Gradient_0hp31")
+width = 32
+height = 128
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qkpic"]
+size = Vector2(32, 128)
+
+[node name="Wall" type="StaticBody2D" unique_id=1293180145]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=134620394]
+texture = SubResource("GradientTexture2D_qkpic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1814565747]
+shape = SubResource("RectangleShape2D_qkpic")
