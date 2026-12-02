@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cfsofp77sokwx"]
+
+[ext_resource type="Script" uid="uid://0of3l171ct2l" path="res://ai_nav/ai_enemy.gd" id="1_eplao"]
+[ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://icon.svg" id="2_c5apx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0yyc"]
+size = Vector2(64, 64)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1097204415 node_paths=PackedStringArray("target")]
+script = ExtResource("1_eplao")
+target = NodePath("")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=113526864]
+modulate = Color(0.8361404, 0, 0.22269341, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_c5apx")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=993880076]
+target_desired_distance = 100.0
+debug_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2132555013]
+shape = SubResource("RectangleShape2D_d0yyc")

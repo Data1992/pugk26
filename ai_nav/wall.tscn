@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://rorex44wyks8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16btq"]
+size = Vector2(32, 258)
+
+[sub_resource type="Gradient" id="Gradient_h2mdw"]
+colors = PackedColorArray(0.2859638, 0.26918355, 0.22972482, 1, 0.26636255, 0.27254775, 0.37393335, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_16btq"]
+gradient = SubResource("Gradient_h2mdw")
+width = 32
+height = 256
+
+[node name="Wall" type="StaticBody2D" unique_id=1382873558]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1183688639]
+shape = SubResource("RectangleShape2D_16btq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1723968389]
+texture = SubResource("GradientTexture2D_16btq")

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b32mmhs5wpc2x"]
+
+[ext_resource type="PackedScene" uid="uid://cgt8px0wqyy56" path="res://ai_nav/player.tscn" id="1_mtqxq"]
+[ext_resource type="PackedScene" uid="uid://rorex44wyks8" path="res://ai_nav/wall.tscn" id="2_wesy0"]
+[ext_resource type="PackedScene" uid="uid://cfsofp77sokwx" path="res://ai_nav/ai_enemy.tscn" id="3_u6jmx"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_16btq"]
+vertices = PackedVector2Array(-280, 180, 911.0781, 494.95313, -914.8203, 493.04688, -408, 180, -911.1719, -492.95313, -408, -174, 250.10156, -140.10156, 912.90625, -491.04688, 162.79688, -46.476563, -280, -174, -96.10156, -287.89844, -8.796875, -381.52344)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(6, 7, 1, 8), PackedInt32Array(8, 1, 0, 9), PackedInt32Array(10, 8, 9), PackedInt32Array(7, 6, 11), PackedInt32Array(4, 7, 11), PackedInt32Array(5, 4, 11, 10, 9)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-959, -541, 961, -539, 959, 543, -963, 541)])
+source_geometry_mode = 1
+agent_radius = 48.0
+
+[sub_resource type="Gradient" id="Gradient_mtqxq"]
+colors = PackedColorArray(0.12635624, 0.25803575, 0.06496825, 1, 0.049955383, 0.4807577, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_08l5j"]
+gradient = SubResource("Gradient_mtqxq")
+width = 256
+height = 256
+fill_from = Vector2(0.16239317, 0.77207977)
+fill_to = Vector2(0.9002849, 0.16239317)
+
+[node name="LevelAINav" type="Node2D" unique_id=144913033]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1768809854]
+navigation_polygon = SubResource("NavigationPolygon_16btq")
+
+[node name="Sprite2D" type="Sprite2D" parent="NavigationRegion2D" unique_id=123511410]
+position = Vector2(-4.5, 7.5000305)
+scale = Vector2(7.6054688, 4.3085933)
+texture = SubResource("GradientTexture2D_08l5j")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1788092661]
+zoom = Vector2(0.6, 0.6)
+
+[node name="Player" parent="." unique_id=304597433 instance=ExtResource("1_mtqxq")]
+
+[node name="Wall" parent="." unique_id=1382873558 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_wesy0")]
+position = Vector2(-344, 3)
+
+[node name="Wall2" parent="." unique_id=1045767817 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_wesy0")]
+position = Vector2(77, -214)
+rotation = 2.3212879
+
+[node name="Enemy" parent="." unique_id=1097204415 node_paths=PackedStringArray("target") instance=ExtResource("3_u6jmx")]
+position = Vector2(-572, -84)
+target = NodePath("../Player")
+
+[node name="Enemy2" parent="." unique_id=643228223 node_paths=PackedStringArray("target") instance=ExtResource("3_u6jmx")]
+position = Vector2(168, -330)
+target = NodePath("../Player")
