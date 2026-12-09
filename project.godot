@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Neues Spiel"
-run/main_scene="uid://bq6krxfsjeb1"
+run/main_scene="uid://b1cwuew21j0cl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://icon.svg" id="1_2ppmm"]
 [ext_resource type="Theme" uid="uid://dvndbl0k43muf" path="res://ui/dark_mode_theme.tres" id="1_w37m7"]
+[ext_resource type="PackedScene" uid="uid://bqvp6sddmlvde" path="res://menu/level_overlay_menu.tscn" id="3_hlo7n"]
 
 [node name="MainUI" type="Control" unique_id=350260464]
 layout_mode = 3
@@ -107,3 +108,6 @@ text = "12345"
 [node name="Button8" type="Button" parent="VBoxContainer" unique_id=897144728]
 layout_mode = 2
 text = "12345"
+
+[node name="LevelOverlayMenu" parent="." unique_id=784219470 instance=ExtResource("3_hlo7n")]
+layout_mode = 0

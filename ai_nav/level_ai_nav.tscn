@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://icon.svg" id="2_mtqxq"]
 [ext_resource type="PackedScene" uid="uid://b1faeu55en265" path="res://ai_nav/wall.tscn" id="2_wesy0"]
 [ext_resource type="PackedScene" uid="uid://cdhndeq24ge4g" path="res://ai_nav/enemy.tscn" id="3_mtqxq"]
+[ext_resource type="PackedScene" uid="uid://bqvp6sddmlvde" path="res://menu/level_overlay_menu.tscn" id="5_u6jmx"]
 
 [sub_resource type="Gradient" id="Gradient_o2g25"]
 offsets = PackedFloat32Array(0, 0.9945652)
@@ -63,3 +64,7 @@ position = Vector2(-75, -45)
 [node name="Wall2" parent="." unique_id=133227462 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_wesy0")]
 position = Vector2(266, 94)
 rotation = -0.7923795
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1626299822]
+
+[node name="LevelOverlayMenu" parent="CanvasLayer" unique_id=784219470 instance=ExtResource("5_u6jmx")]

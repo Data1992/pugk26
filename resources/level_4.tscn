@@ -2,6 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://cgsnpq0vjfrd6" path="res://resources/card.tscn" id="1_5pu08"]
 [ext_resource type="Resource" uid="uid://b13nk0r7rrhqc" path="res://resources/card_pikachu.tres" id="2_na6m6"]
+[ext_resource type="PackedScene" uid="uid://bqvp6sddmlvde" path="res://menu/level_overlay_menu.tscn" id="3_5imyg"]
+[ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://icon.svg" id="3_vyqrp"]
+[ext_resource type="Script" uid="uid://c233m0p0tq3ah" path="res://resources/card_resource.gd" id="4_iofx7"]
+
+[sub_resource type="Resource" id="Resource_chmv6"]
+script = ExtResource("4_iofx7")
+card_name = "Zapdos"
+health = 10
+foreground = ExtResource("3_vyqrp")
+metadata/_custom_type_script = "uid://c233m0p0tq3ah"
 
 [node name="Level4" type="Node2D" unique_id=152824687]
 
@@ -11,6 +21,10 @@ data = ExtResource("2_na6m6")
 
 [node name="Card2" parent="." unique_id=1075547775 instance=ExtResource("1_5pu08")]
 position = Vector2(151, 12)
-data = ExtResource("2_na6m6")
+data = SubResource("Resource_chmv6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1687991626]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1968849376]
+
+[node name="LevelOverlayMenu" parent="CanvasLayer" unique_id=784219470 instance=ExtResource("3_5imyg")]

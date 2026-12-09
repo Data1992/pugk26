@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://b1cwuew21j0cl"]
+
+[ext_resource type="Script" uid="uid://d27bd6hqrdhxa" path="res://menu/main_menu.gd" id="1_chmv6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16btq"]
+bg_color = Color(0.40075472, 0.064258054, 0.11613057, 1)
+
+[node name="MainMenu" type="Control" unique_id=1027427035]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chmv6")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=636567797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=134954253]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="ButtonLevel1" type="Button" parent="CenterContainer/VBoxContainer" unique_id=455231394]
+layout_mode = 2
+text = "Level 1 - First Steps"
+
+[node name="ButtonLevel2" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1111167661]
+layout_mode = 2
+text = "Level 2 - Interaction"
+
+[node name="ButtonLevel3" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1784684393]
+layout_mode = 2
+text = "Level 3 - UI"
+
+[node name="ButtonLevel4" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2076618868]
+layout_mode = 2
+text = "Level 4 - Resources"
+
+[node name="ButtonLevel5" type="Button" parent="CenterContainer/VBoxContainer" unique_id=383244427]
+layout_mode = 2
+text = "Level 5 - Physics"
+
+[node name="ButtonLevel6" type="Button" parent="CenterContainer/VBoxContainer" unique_id=90321579]
+layout_mode = 2
+text = "Level 6 - AI Navigation"
+
+[node name="ExitPanel" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1097788349]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer/ExitPanel" unique_id=2056180796]
+layout_mode = 2
+
+[node name="ButtonExit" type="Button" parent="CenterContainer/VBoxContainer/ExitPanel" unique_id=102556419]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_16btq")
+text = "Exit"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonLevel1" to="." method="_on_button_level_1_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonLevel2" to="." method="_on_button_level_2_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonLevel3" to="." method="_on_button_level_3_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonLevel4" to="." method="_on_button_level_4_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonLevel5" to="." method="_on_button_level_5_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonLevel6" to="." method="_on_button_level_6_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ExitPanel/ButtonExit" to="." method="_on_button_exit_pressed"]

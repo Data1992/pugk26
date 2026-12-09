@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dd5ffvn3w81vh" path="res://interaction/level_2.gd" id="1_rg7e3"]
 [ext_resource type="PackedScene" uid="uid://dublo73fax1mq" path="res://interaction/interactive_door.tscn" id="2_kerke"]
 [ext_resource type="PackedScene" uid="uid://bth6ko0sn2386" path="res://ui/main_ui.tscn" id="3_f5ftt"]
+[ext_resource type="PackedScene" uid="uid://bqvp6sddmlvde" path="res://menu/level_overlay_menu.tscn" id="4_kerke"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nmjpi"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -57,10 +58,14 @@ visible = false
 top_level = true
 
 [node name="SaveButton" type="Button" parent="CanvasLayer" unique_id=284851668]
-offset_left = 13.0
-offset_top = 9.0
-offset_right = 57.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(100, 0)
+offset_left = 532.0
+offset_top = 5.0
+offset_right = 632.0
+offset_bottom = 36.0
+size_flags_vertical = 0
 text = "Save"
+
+[node name="LevelOverlayMenu" parent="CanvasLayer" unique_id=784219470 instance=ExtResource("4_kerke")]
 
 [connection signal="pressed" from="CanvasLayer/SaveButton" to="." method="_on_save_button_pressed"]

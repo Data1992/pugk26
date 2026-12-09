@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://icon.svg" id="1_3hls8"]
 [ext_resource type="Script" uid="uid://805ph2cgcagg" path="res://icon.gd" id="2_hbghi"]
+[ext_resource type="PackedScene" uid="uid://bqvp6sddmlvde" path="res://menu/level_overlay_menu.tscn" id="3_7nvo1"]
 
 [node name="Level1" type="Node2D" unique_id=272462501]
 
@@ -9,3 +10,7 @@
 position = Vector2(329, 248)
 texture = ExtResource("1_3hls8")
 script = ExtResource("2_hbghi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=363625129]
+
+[node name="LevelOverlayMenu" parent="CanvasLayer" unique_id=784219470 instance=ExtResource("3_7nvo1")]
